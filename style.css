@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap');
+
+:root {
+    --accent: 234 179 8;
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+.heading-font {
+    font-family: 'Playfair Display', sans-serif;
+}
+
+.carousel-container {
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+    width: 100%;
+    max-width: 100%;
+    /* prefer a 16:9/ aspect ratio but allow content to size down */
+    aspect-ratio: 16 / 9;
+    min-height: 220px; /* fallback for older browsers */
+    touch-action: pan-y;
+    position: relative;
+    display: block;
+}
+
+.carousel-slide {
+    opacity: 0;
+    transition: opacity 800ms cubic-bezier(0.4, 0, 0.2, 1);
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center center;
+    background-color: #111;
+}
+
+/* Fluid, responsive typography and controls */
+#slide-title {
+    font-size: clamp(1.6rem, 3.6vw, 3rem);
+    line-height: 1.02;
+}
+
+#slide-desc {
+    font-size: clamp(0.9rem, 1.6vw, 1.125rem);
+}
+
+.nav-arrow {
+    width: clamp(44px, 8vw, 64px);
+    height: clamp(44px, 8vw, 64px);
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.dot {
+    width: clamp(.5rem, 1.2vw, .75rem);
+    height: clamp(.5rem, 1.2vw, .75rem);
+}
+
+.carousel-slide.active {
+    opacity: 1;
+    z-index: 10;
+}
+
+.dot {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-bar {
+    transition: width 0.1s linear;
+}
+
+.nav-arrow {
+    transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.nav-arrow:hover {
+    transform: scale(1.1) translateY(-2px);
+    background-color: rgb(234 179 8 / 0.15);
+}
+
+@media (max-width: 768px) {
+    .carousel-container {
+        min-height: 250px;
+    }
+
+    .nav-arrow {
+        width: 10vw;
+        height: 10vw;
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    .carousel-container .absolute.bottom-0 {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .heading-font {
+        font-size: 1.75rem;
+    }
+
+    #slide-desc {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .carousel-container {
+        min-height: 220px;
+    }
+
+    .dot {
+        width: 0.75rem;
+        height: 0.75rem;
+    }
+
+    .nav-arrow {
+        right: 1.25rem;
+        left: auto;
+    }
+
+    .carousel-container .absolute.bottom-0 {
+        padding-left: 0.85rem;
+        padding-right: 0.85rem;
+        padding-bottom: 0.85rem;
+    }
+
+    #slide-title {
+        font-size: 1.85rem;
+        line-height: 1.1;
+    }
+
+    #slide-desc {
+        font-size: 0.9rem;
+    }
+}
